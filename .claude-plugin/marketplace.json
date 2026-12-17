@@ -1,0 +1,6 @@
+{
+  "name": "swarm-skills",
+  "owner": { "name": "Carmelo Santana" },
+  "metadata": { "description": "Coding agents from different providers working together." },
+  "plugins": [{ "name": "swarm", "source": "./", "description": "Different models. One team." }]
+}

@@ -1,0 +1,63 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Plugin(unittest.TestCase):
+    def test_distribution(self):
+        for host in ('.claude-plugin', '.codex-plugin'):
+            path = ROOT / host / 'plugin.json'
+            self.assertTrue(path.is_file(), f'Missing {host} manifest')
+            plugin = json.loads(path.read_text())
+            self.assertEqual(plugin['name'], 'swarm')
+            self.assertEqual(plugin['license'], 'MIT')
+            self.assertRegex(plugin['version'], r'^\d+\.\d+\.\d+$')
+        market = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())
+        self.assertEqual(market['plugins'][0]['name'], 'swarm')
+        self.assertEqual(market['plugins'][0]['source'], './')
+        self.assertIn('MIT License', (ROOT / 'LICENSE').read_text())
+
+    def test_panel(self):
+        self.check_skills('setup ask debate vote judge')
+        routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
+        for model in ('claude-opus-5-5', 'gemini-4-neon', 'gpt-6.3-astra'):
+            self.assertIn(f'`{model}`', routing)
+        self.assertIn('delegate_task', routing)
+        self.assertIn('high', routing)
+        self.assertIn('strict majority', self.skill('vote'))
+        self.assertIn('anonymous', self.skill('debate'))
+
+    def skill(self, name):
+        path = ROOT / 'skills' / name / 'SKILL.md'
+        self.assertTrue(path.is_file(), f'Missing /swarm:{name}')
+        return path.read_text()
+
+    def check_skills(self, names):
+        for name in names.split():
+            text = self.skill(name)
+            self.assertRegex(text, rf'^---\nname: {name}\ndescription: .+Use when.{{1,500}}\n---\n')
+            self.assertIn('references/dispatch.md', text)
+            self.assertNotIn('factory:', text)
+            for link in re.findall(r'\]\(([^)#]+)\)', text):
+                self.assertTrue((ROOT / 'skills' / name / link).is_file(), link)
+
+    def test_delivery_modes(self):
+        self.check_skills('prototype build zerg status')
+        self.assertIn('separate', self.skill('prototype'))
+        self.assertIn('one production', self.skill('build'))
+        self.assertIn('per vendor', self.skill('zerg'))
+        self.assertIn('../build/SKILL.md', self.skill('zerg'))
+        self.assertIn('read-only', self.skill('status'))
+
+    def test_readme(self):
+        path = ROOT / 'README.md'
+        self.assertTrue(path.is_file(), 'Missing README')
+        readme = path.read_text()
+        self.assertIn('Different models. One team.', readme)
+        for site in ('beigefactory.com', 'carmelosantana.com'):
+            self.assertIn(f'](https://{site})', readme)
+        for link in re.findall(r'\]\((?!https:)([^)#]+)\)', readme):
+            self.assertTrue((ROOT / link).is_file(), link)
