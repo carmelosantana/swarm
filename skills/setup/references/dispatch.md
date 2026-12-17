@@ -21,6 +21,29 @@ For multi-round work, count every worker in every round against the budget.
 Report impossible budgets before spending. Never switch models, accounts,
 effort or tools to get around an unavailable route.
 
+## Local advisors
+
+Local advice is off by default. Treat local models (including Ollama) as
+advisors unless the user explicitly assigns a different role for this task.
+Discovery, “all” and extra accounts never enable or promote an advisor.
+Enable one by exact model in setup or in the request. Respect a narrower
+roster or opt-out. Skip ambiguous or unavailable routes and say why.
+
+| Task | When to include an advisor |
+|---|---|
+| Vote | Automatically when enabled, with one equal ballot. |
+| Ask, judge, debate | Only when requested for that task. |
+| Build, prototype | Never as an advisor, including through Zerg or stacked commands. |
+| Setup, status | Report the role without dispatching. |
+
+Give the advisor one short, self-contained question per round. Use the same
+facts, labels and criteria as the team. Request a brief answer with **no tools**,
+file access, edits or delegation. Use a tool-free route when available.
+If the task requires inspecting a checkout or running tests, leave the
+advisor out and report the gap. Keep one local call at a time across the run.
+Count each call against the budget, including both debate rounds.
+Do not let advice stand in for verification or approval.
+
 ## Choose the route
 
 - In T3 Code, follow host routing. Use `orchestrator_capabilities` before the

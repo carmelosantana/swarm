@@ -14,6 +14,10 @@ seats, then the provider's designated default with supported effort. Skip
 ambiguous routes and report them. Expand accounts only for an explicit
 all-accounts request. Never count multiple accounts as different vendors.
 
+Apply the destination skill's role rules before allocating seats. Exclude advisors
+from builds and prototypes even with all accounts. For questions, include
+an advisor only on explicit request. Report exclusions separately from failures.
+
 | Request | Work |
 |---|---|
 | “Zerg this build” | Run [build](../build/SKILL.md) once with the expanded roster. Give independent tasks to different writers. Reserve other vendors for checks and review. |

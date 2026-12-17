@@ -8,6 +8,8 @@ description: Builds independent disposable experiments. Use when asked to swarm 
 Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
+Exclude advisors before assigning variants. Report any missing builders.
+
 Fix one uncertainty, a small example, a shared budget and observable success
 criteria. Give each model the same synthetic fixtures and checks, with a
 separate output directory or isolated checkout. Keep other variants private.

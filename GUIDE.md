@@ -34,6 +34,25 @@ The default team is Opus 5.5, Neon 4 and Astra 6.3 at high effort. Name your
 own models or say “Fable instead of Opus”. Missing seats are reported.
 For a smaller run, try `/swarm:ask Use only Neon and Astra. Limit to two calls. Should drafts expire?`
 
+### Optional local advisor
+
+Enable a local model by name for this conversation. It gets one equal vote
+in future ballots. Ask for it explicitly on a question, judgment or debate.
+
+```text
+/swarm:setup Enable Ollama qwen3.5:9b as a local advisor
+/swarm:vote Rank Drafts, Shelf and Pocket for clarity
+/swarm:judge Include the advisor. Rate these three names on clarity and tone, 0–2 each. Count clarity twice.
+/swarm:debate Include the advisor. Should drafts expire after a week?
+/swarm:setup Disable the local advisor
+```
+
+Swarm requests short, tool-free replies and schedules one local call at
+a time. The coordinator checks ratings and computes totals. A four-model
+debate costs eight calls. Advisors stay out of builds and prototypes,
+including Zerg. These are instructions to the host. Use host permissions
+to enforce isolation.
+
 ## Choose a task
 
 | Skill | Example |

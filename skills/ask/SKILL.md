@@ -8,6 +8,9 @@ description: Collects independent answers from coding agents. Use when asked to 
 Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
+For an explicitly requested advisor, use a short question answerable
+from the supplied facts. Keep its recommendation separate from evidence.
+
 1. Give each participant the same question. Ask for a recommendation,
    supporting evidence, strongest objection and what would change their mind.
    For names, request up to three options with a reason and drawback each.

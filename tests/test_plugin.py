@@ -61,3 +61,20 @@ class Plugin(unittest.TestCase):
             self.assertIn(f'](https://{site})', readme)
         for link in re.findall(r'\]\((?!https:)([^)#]+)\)', readme):
             self.assertTrue((ROOT / link).is_file(), link)
+
+    def test_local_advisor(self):
+        dispatch = (ROOT / 'skills/setup/references/dispatch.md').read_text()
+        self.assertIn('local advisor', self.skill('setup'))
+        self.assertIn('role', self.skill('status'))
+        self.assertIn('off by default', dispatch)
+        self.assertIn('one local call at a time', dispatch)
+        self.assertIn('no tools', dispatch)
+        self.assertIn('original electorate', self.skill('vote'))
+        self.assertIn('advisor', self.skill('vote'))
+        self.assertIn('advisor', self.skill('debate'))
+        self.assertIn('advisor', self.skill('ask'))
+
+    def test_advisors_cannot_fill_delivery_slots(self):
+        for mode in ('build', 'prototype', 'zerg'):
+            with self.subTest(mode=mode):
+                self.assertIn('exclude advisors', self.skill(mode).lower())
