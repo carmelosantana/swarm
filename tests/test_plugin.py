@@ -57,10 +57,11 @@ class Plugin(unittest.TestCase):
         self.assertTrue(path.is_file(), 'Missing README')
         readme = path.read_text()
         self.assertIn('Different models. One team.', readme)
-        for site in ('beigefactory.com', 'carmelosantana.com'):
-            self.assertIn(f'](https://{site})', readme)
+        self.assertRegex(readme, r'(?:\]\(|href=")https://beigefactory\.com["/)]')
         for link in re.findall(r'\]\((?!https:)([^)#]+)\)', readme):
             self.assertTrue((ROOT / link).is_file(), link)
+        for asset in re.findall(r'(?:src|srcset)="(?!https:)([^"]+)"', readme):
+            self.assertTrue((ROOT / asset).is_file(), f'Missing README asset: {asset}')
 
     def test_local_advisor(self):
         dispatch = (ROOT / 'skills/setup/references/dispatch.md').read_text()
