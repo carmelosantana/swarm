@@ -24,7 +24,7 @@ Nine composable `/swarm:*` commands organized into three phases — **Decide**, 
 | **Decide** | [`/swarm:ask`](skills/ask/SKILL.md) | Collect independent answers, tradeoffs, and visible dissent | Fresh contexts · `3` calls |
 | **Decide** | [`/swarm:debate`](skills/debate/SKILL.md) | Two rounds: independent openings + anonymous counter-arguments | 2 rounds · `6` calls |
 | **Prove** | [`/swarm:vote`](skills/vote/SKILL.md) | Blind ranked ballot with masked options; strict majority wins | Masked options · `3` votes |
-| **Prove** | [`/swarm:prototype`](skills/prototype/SKILL.md) | Build competing runnable variants against shared fixtures | Isolated checkouts |
+| **Prove** | [`/swarm:prototype`](skills/prototype/SKILL.md) | Compare one runnable prototype per vendor against shared fixtures | Isolated checkouts |
 | **Prove** | [`/swarm:judge`](skills/judge/SKILL.md) | Score work against a weighted rubric with deterministic tallying | Masked authors |
 | **Ship** | [`/swarm:build`](skills/build/SKILL.md) | Split one production plan across parallel worktrees + cross-review | One writer per checkout |
 | **Ship** | [`/swarm:zerg`](skills/zerg/SKILL.md) | Expand any build, prototype, or ask across every authorized vendor | 1 seat per vendor |
@@ -34,8 +34,8 @@ Nine composable `/swarm:*` commands organized into three phases — **Decide**, 
 
 Start with `/swarm:setup` to verify which providers are authorized in your host without spending calls.
 
-- **Default team (high effort):** `Opus 5.5` (`claude-opus-5-5`), `Neon 4` (`gemini-4-neon`), and `Astra 6.3` (`gpt-6.3-astra`).
-- **Swap seats & local advisors:** Name any available models, say *"Fable instead of Opus"*, or enable an opt-in local Ollama advisor (one equal vote on ballots, tool-free sequential calls, kept out of builds and prototypes). Use `/swarm:zerg` to expand to one seat per authorized vendor.
+- **Default team (high effort):** `Fable 5.2` (`claude-fable-5-2`), `Neon 4` (`gemini-4-neon`), and `Astra 6.3` (`gpt-6.3-astra`).
+- **Swap seats & local advisors:** Name any available models, say *"Opus instead of Fable"*, or enable an opt-in local Ollama advisor (one equal vote on ballots, tool-free sequential calls, kept out of builds and prototypes). Use `/swarm:zerg` to expand to one seat per authorized vendor.
 - **No silent fallbacks:** Missing seats, unavailable routes, and failed workers are reported honestly — never swapped or fabricated.
 - **Human owns release:** Swarm instructs agents to isolate work, test, review, and integrate, then stops before publishing or deploying. Use host permissions to enforce isolation.
 

@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Collects independent answers from coding agents. Use when asked to swarm a question, compare approaches or suggest names.
+description: Collects independent answers from coding agents. Use when asked to swarm a question, brainstorm ideas, compare approaches or suggest names.
 ---
 
 # Ask the team
@@ -13,7 +13,8 @@ from the supplied facts. Keep its recommendation separate from evidence.
 
 1. Give each participant the same question. Ask for a recommendation,
    supporting evidence, strongest objection and what would change their mind.
-   For names, request up to three options with a reason and drawback each.
+   For brainstorming, collect the full list of distinct ideas from each
+   vendor with a reason and drawback. Apply a limit only when requested.
 2. Keep answers independent until everyone returns or reports a blocker.
    Combine duplicates and retain attribution. Evaluate each answer against
    the original criteria.

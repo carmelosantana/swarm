@@ -9,9 +9,10 @@ Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
 Resolve the host catalog and user limits first. Choose one authorized model
-per vendor across all available general-purpose providers. Prefer configured
-seats, then the provider's designated default with supported effort. Skip
-ambiguous routes and report them. Expand accounts only for an explicit
+per vendor across all available general-purpose providers. Use the dispatch
+roster for its vendors and the provider default with
+supported effort for additional vendors. Skip ambiguous routes and
+report them. Expand accounts only for an explicit
 all-accounts request. Never count multiple accounts as different vendors.
 
 Apply the destination skill's role rules before allocating seats. Exclude advisors
@@ -21,7 +22,7 @@ an advisor only on explicit request. Report exclusions separately from failures.
 | Request | Work |
 |---|---|
 | “Zerg this build” | Run [build](../build/SKILL.md) once with the expanded roster. Give independent tasks to different writers. Reserve other vendors for checks and review. |
-| “Zerg this prototype” | Run [prototype](../prototype/SKILL.md) with one isolated variant per selected target. |
+| “Zerg this prototype” | Run [prototype](../prototype/SKILL.md) with one prototype per vendor in isolation. |
 | “Zerg this question” | Run [ask](../ask/SKILL.md) with the expanded roster. Keep it read-only. |
 
 In flat installs use `../swarm-<name>/SKILL.md`. Pass the resolved roster

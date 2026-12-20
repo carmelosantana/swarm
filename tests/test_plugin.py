@@ -23,7 +23,9 @@ class Plugin(unittest.TestCase):
     def test_panel(self):
         self.check_skills('setup ask debate vote judge')
         routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
-        for model in ('claude-opus-5-5', 'gemini-4-neon', 'gpt-6.3-astra'):
+        defaults = [line for line in routing.splitlines() if line.startswith('| ') and ' | `effort` |' in line]
+        self.assertEqual(defaults, ['| Fable 5.2 | `claude-fable-5-2` | `effort` |'])
+        for model in ('claude-fable-5-2', 'gemini-4-neon', 'gpt-6.3-astra'):
             self.assertIn(f'`{model}`', routing)
         self.assertIn('delegate_task', routing)
         self.assertIn('high', routing)
@@ -43,6 +45,15 @@ class Plugin(unittest.TestCase):
             self.assertNotIn('factory:', text)
             for link in re.findall(r'\]\(([^)#]+)\)', text):
                 self.assertTrue((ROOT / 'skills' / name / link).is_file(), link)
+
+    def test_vendor_comparison(self):
+        for mode in ('prototype', 'zerg'):
+            with self.subTest(mode=mode):
+                self.assertIn('one prototype per vendor', self.skill(mode).lower())
+        prototype = self.skill('prototype')
+        self.assertIn('same brief', prototype)
+        self.assertIn('side by side', prototype)
+        self.assertIn('full list', self.skill('ask'))
 
     def test_delivery_modes(self):
         self.check_skills('prototype build zerg status')

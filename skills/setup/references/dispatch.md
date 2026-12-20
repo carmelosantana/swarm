@@ -10,11 +10,11 @@ defaults at high effort. Check the host's current model IDs and effort options.
 
 | Default | Model | T3 option |
 |---|---|---|
-| Opus 5.5 | `claude-opus-5-5` | `effort` |
+| Fable 5.2 | `claude-fable-5-2` | `effort` |
 | Neon 4 | `gemini-4-neon` | `thought_level` |
 | Astra 6.3 | `gpt-6.3-astra` | `reasoningEffort` |
 
-“Fable instead of Opus” replaces the Claude seat with `claude-fable-5-2`.
+“Opus instead of Fable” replaces the Claude seat with `claude-opus-5-5`.
 Use one authorized account per vendor unless the user explicitly expands
 the roster. Respect provider restrictions, concurrency and total call limits.
 For multi-round work, count every worker in every round against the budget.

@@ -30,8 +30,8 @@ Claude Code syntax. In Codex, select the corresponding skill under Swarm.
 ## Choose a team
 
 Start with `/swarm:setup` to see available routes without sending any tasks.
-The default team is Opus 5.5, Neon 4 and Astra 6.3 at high effort. Name your
-own models or say “Fable instead of Opus”. Missing seats are reported.
+The default team is Fable 5.2, Neon 4 and Astra 6.3 at high effort. Name your
+own models or say “Opus instead of Fable”. Missing seats are reported.
 For a smaller run, try `/swarm:ask Use only Neon and Astra. Limit to two calls. Should drafts expire?`
 
 ### Optional local advisor
@@ -60,7 +60,7 @@ to enforce isolation.
 | [ask](skills/ask/SKILL.md) | Suggest a name for a local draft manager. |
 | [debate](skills/debate/SKILL.md) | Challenge the case for automatic sync. |
 | [vote](skills/vote/SKILL.md) | Vote on these three names in a blind ballot. |
-| [prototype](skills/prototype/SKILL.md) | Build separate draft pickers using the sample data. |
+| [prototype](skills/prototype/SKILL.md) | Build one draft picker per vendor and compare them on the same sample data. |
 | [judge](skills/judge/SKILL.md) | Compare the pickers on keyboard access and recovery. |
 | [build](skills/build/SKILL.md) | Implement the chosen picker and its tests in one change. |
 | [zerg](skills/zerg/SKILL.md) | Zerg this build across all available vendors. |
