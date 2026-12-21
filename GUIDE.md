@@ -24,23 +24,40 @@ codex plugin marketplace add carmelosantana/swarm
 codex plugin add swarm@swarm-skills
 ```
 
+### Antigravity
+
+```sh
+agy plugin install carmelosantana/swarm
+```
+
 Open a new session. Use the skill picker in your host. Examples below use
 Claude Code syntax. In Codex, select the corresponding skill under Swarm.
 
-## Choose a team
+## Choose a mode & team
 
-Start with `/swarm:setup` to see available routes without sending any tasks.
-The default team is Fable 5.2, Neon 4 and Astra 6.3 at high effort. Name your
-own models or say “Opus instead of Fable”. Missing seats are reported.
-For a smaller run, try `/swarm:ask Use only Neon and Astra. Limit to two calls. Should drafts expire?`
+Start with `/swarm:setup` to inspect available routes, subscription tiers and
+pace without spending calls. Change strength (`eco`, `auto`, `pro`, `max`) and
+team size (`solo`, `small`, `balanced`, `large`, `full` or a count)
+independently — see [README.md](README.md#modes-team-size--pacing) and
+[`dispatch.md`](skills/setup/references/dispatch.md) for the full provider
+matrix (Codex, Claude, Antigravity, Muse, Ollama Cloud) and pace-aware rules.
+
+```text
+/swarm:setup Set team size to balanced and mode to auto
+/swarm:ask pro Design our authentication architecture
+/swarm:ask Use only Neon and Astra. Limit to two calls. Should drafts expire?
+/swarm:build pro 5 Implement the new provider system
+/swarm:zerg eco Review these naming conventions
+```
 
 ### Optional local advisor
 
-Enable a local model by name for this conversation. It gets one equal vote
-in future ballots. Ask for it explicitly on a question, judgment or debate.
+Keep Ollama Cloud separate from Ollama Local. Enable a local model by name for
+this conversation. It gets one equal vote in future ballots. Ask for it
+explicitly on a question, judgment or debate.
 
 ```text
-/swarm:setup Enable Ollama qwen3.5:9b as a local advisor
+/swarm:setup Enable Ollama qwen3.8:latest as a local advisor
 /swarm:vote Rank Drafts, Shelf and Pocket for clarity
 /swarm:judge Include the advisor. Rate these three names on clarity and tone, 0–2 each. Count clarity twice.
 /swarm:debate Include the advisor. Should drafts expire after a week?
@@ -57,6 +74,7 @@ to enforce isolation.
 
 | Skill | Example |
 |---|---|
+| [setup](skills/setup/SKILL.md) | Inspect routes, mode, team size and subscription pace. |
 | [ask](skills/ask/SKILL.md) | Suggest a name for a local draft manager. |
 | [debate](skills/debate/SKILL.md) | Challenge the case for automatic sync. |
 | [vote](skills/vote/SKILL.md) | Vote on these three names in a blind ballot. |
@@ -64,11 +82,12 @@ to enforce isolation.
 | [judge](skills/judge/SKILL.md) | Compare the pickers on keyboard access and recovery. |
 | [build](skills/build/SKILL.md) | Implement the chosen picker and its tests in one change. |
 | [zerg](skills/zerg/SKILL.md) | Zerg this build across all available vendors. |
-| [status](skills/status/SKILL.md) | Summarize the current assignments and blockers. |
+| [status](skills/status/SKILL.md) | Summarize the current assignments, pace and blockers. |
 
-A three-model debate uses six assignments across two rounds. A build with
-two ready tasks can give two models a task each and the third an independent
-review. Zerg expands the roster, subject to your limits. Check your provider
+A balanced three-model debate uses six assignments across two rounds. A build
+gives one writer to each independent task and uses one shared cross-vendor
+reviewer within concurrency. Zerg expands the roster across every eligible
+vendor at the active strength mode, subject to your limits. Check your provider
 policies before sharing private project material.
 
 ## Test the plugin files

@@ -23,14 +23,59 @@ class Plugin(unittest.TestCase):
     def test_panel(self):
         self.check_skills('setup ask debate vote judge')
         routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
-        defaults = [line for line in routing.splitlines() if line.startswith('| ') and ' | `effort` |' in line]
-        self.assertEqual(defaults, ['| Fable 5.2 | `claude-fable-5-2` | `effort` |'])
-        for model in ('claude-fable-5-2', 'gemini-4-neon', 'gpt-6.3-astra'):
+        self.assertIn('`claude-opus-5-5`', routing)
+        for model in (
+            'gpt-6-luna',
+            'gpt-6.1-terra',
+            'gpt-6.3-astra',
+            'claude-sonnet-5-5',
+            'claude-opus-5-5',
+            'claude-fable-5-2',
+            'gemini-4-hydrogen',
+            'gemini-helium',
+            'gemini-4-neon',
+            'muse-spark-1.3',
+            'muse-ember-1.1',
+            'muse-wonder-1.0',
+            'glm-5.3-flash',
+            'glm-5.4',
+        ):
             self.assertIn(f'`{model}`', routing)
         self.assertIn('delegate_task', routing)
-        self.assertIn('high', routing)
+        self.assertIn('medium', routing.lower())
+        self.assertIn('high', routing.lower())
         self.assertIn('strict majority', self.skill('vote'))
         self.assertIn('anonymous', self.skill('debate'))
+
+    def test_modes_and_pacing(self):
+        routing = (ROOT / 'skills/setup/references/dispatch.md').read_text().lower()
+        setup = self.skill('setup').lower()
+        zerg = self.skill('zerg').lower()
+        status = self.skill('status').lower()
+        for mode in ('eco', 'auto', 'pro', 'max'):
+            self.assertIn(mode, routing)
+            self.assertIn(mode, setup)
+        for size in ('solo', 'small', 'balanced', 'large', 'full'):
+            self.assertIn(size, routing)
+        for phrase in ('use the big models', 'frontier models', 'latest models'):
+            self.assertIn(phrase, routing)
+        self.assertIn('under pace', routing)
+        self.assertIn('20%', routing)
+        self.assertIn('escalation', routing)
+        self.assertIn('never silently downgrade', routing)
+        self.assertIn('pace', setup)
+        self.assertIn('pace', status)
+        for mode in ('eco', 'pro', 'max'):
+            self.assertIn(mode, zerg)
+
+    def test_guide_and_readme_modes(self):
+        readme = (ROOT / 'README.md').read_text().lower()
+        guide = (ROOT / 'GUIDE.md').read_text().lower()
+        for doc in (readme, guide):
+            for term in ('eco', 'auto', 'pro', 'max', 'pace', 'muse', 'ollama cloud', 'antigravity'):
+                self.assertIn(term, doc)
+        for phrase in ('use the big models', 'frontier models', 'latest models'):
+            self.assertIn(phrase, readme)
 
     def skill(self, name):
         path = ROOT / 'skills' / name / 'SKILL.md'
