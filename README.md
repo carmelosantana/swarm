@@ -44,15 +44,15 @@ Swarm separates **model strength** from **team size** so everyday questions stay
 - **Independent team sizes:** `solo` (1), `small` (2), `balanced` (3, default), `large` (5), `full` (all eligible), or an explicit count. Combine freely — e.g. `/swarm:ask pro`, `/swarm:build pro 5`, `/swarm:zerg eco`, or `/swarm:zerg max`.
 - **Provider matrix:**
 
-| Provider | Eco (low) | Auto · small / unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) |
-|---|---|---|---|---|
-| **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` |
-| **Claude** | `claude-sonnet-5-6` | `claude-opus-5-5` | `claude-opus-5-6` | `claude-opus-5-6` |
-| **Antigravity** | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` |
-| **Muse** | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` |
-| **Grok Build** | Composer 2.5 | Composer 2.5 | Grok 4.7 | Grok 4.7 |
+| Provider | Eco (low) | Auto · small / unknown (medium) | Auto · larger sub (medium) | Pro (high) | Max (highest supported) |
+|---|---|---|---|---|---|
+| **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` | `gpt-6.3-astra` |
+| **Claude** | `claude-sonnet-5-6` | `claude-opus-5-5` | `claude-opus-5-6` | `claude-opus-5-6` | `claude-fable-5-2` |
+| **Antigravity** | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` | `gemini-4-neon` |
+| **Muse** | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` | `muse-wonder-1.0` |
+| **Grok Build** | Composer 2.5 | Composer 2.5 | Grok 4.7 | Grok 4.7 | Grok 4.7 |
 
-- **Claude** defaults to Opus 5.6 for Pro and Max. Use `claude-fable-5-2` only when explicitly requested by name, including during escalation.
+- **Claude** defaults to Opus 5.6 for Pro and Fable 5.2 for Max. Outside Max, use Fable only when requested by name, including during escalation.
 - **Grok Build** uses first-party models with Fast off. Resolve IDs and effort
   from the signed-in catalog. Exclude Ollama on every route, even for Zerg.
   OpenCode remains an opt-in trial.

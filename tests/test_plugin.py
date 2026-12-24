@@ -22,8 +22,8 @@ class Plugin(unittest.TestCase):
 
     def test_strength_defaults(self):
         expected = {
-            'Claude': ['claude-sonnet-5-6', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-opus-5-6'],
-            'Codex': ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra'],
+            'Claude': ['claude-sonnet-5-6', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-opus-5-6', 'claude-fable-5-2'],
+            'Codex': ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.3-astra'],
         }
         for path in ('skills/setup/references/dispatch.md', 'README.md'):
             text = (ROOT / path).read_text()
@@ -31,8 +31,8 @@ class Plugin(unittest.TestCase):
                 with self.subTest(path=path, vendor=vendor):
                     row = next(line for line in text.replace('**', '').splitlines()
                                if line.startswith(f'| {vendor} |'))
-                    self.assertEqual(re.findall(r'`([^`]+)`', row)[:4], models)
-            self.assertIn('Use `claude-fable-5-2` only when explicitly requested', text)
+                    self.assertEqual(re.findall(r'`([^`]+)`', row)[:5], models)
+            self.assertIn('Pro (high) | Max (highest supported)', text)
 
     def test_panel(self):
         self.check_skills('setup ask debate vote judge')
@@ -136,7 +136,7 @@ class Plugin(unittest.TestCase):
         for text in (dispatch, (ROOT / 'README.md').read_text()):
             row = next(line for line in text.splitlines() if line.startswith('| ') and 'Grok Build' in line)
             cells = [cell.strip() for cell in row.strip('|').split('|')]
-            self.assertEqual(cells[1:5], ['Composer 2.5'] * 2 + ['Grok 4.7'] * 2)
+            self.assertEqual(cells[1:6], ['Composer 2.5'] * 2 + ['Grok 4.7'] * 3)
         self.assertIn('Exclude Ollama', dispatch)
         self.assertIn('eligible', self.skill('zerg'))
         self.assertIn('original electorate', self.skill('vote'))
