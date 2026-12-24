@@ -46,12 +46,13 @@ Swarm separates **model strength** from **team size** so everyday questions stay
 
 | Provider | Eco (low) | Auto · small / unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) |
 |---|---|---|---|---|
-| **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.3-astra` | `gpt-6.3-astra` |
-| **Claude** | `claude-sonnet-5-6` | `claude-opus-5-6` | `claude-opus-5-6` | `claude-fable-5-2` |
+| **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` |
+| **Claude** | `claude-sonnet-5-6` | `claude-opus-5-5` | `claude-opus-5-6` | `claude-opus-5-6` |
 | **Antigravity** | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` |
 | **Muse** | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` |
 | **Grok Build** | Composer 2.5 | Composer 2.5 | Grok 4.7 | Grok 4.7 |
 
+- **Claude** defaults to Opus 5.6 for Pro and Max. Use `claude-fable-5-2` only when explicitly requested by name, including during escalation.
 - **Grok Build** uses first-party models with Fast off. Resolve IDs and effort
   from the signed-in catalog. Exclude Ollama on every route, even for Zerg.
   OpenCode remains an opt-in trial.

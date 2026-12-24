@@ -20,6 +20,20 @@ class Plugin(unittest.TestCase):
         self.assertEqual(market['plugins'][0]['source'], './')
         self.assertIn('MIT License', (ROOT / 'LICENSE').read_text())
 
+    def test_strength_defaults(self):
+        expected = {
+            'Claude': ['claude-sonnet-5-6', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-opus-5-6'],
+            'Codex': ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra'],
+        }
+        for path in ('skills/setup/references/dispatch.md', 'README.md'):
+            text = (ROOT / path).read_text()
+            for vendor, models in expected.items():
+                with self.subTest(path=path, vendor=vendor):
+                    row = next(line for line in text.replace('**', '').splitlines()
+                               if line.startswith(f'| {vendor} |'))
+                    self.assertEqual(re.findall(r'`([^`]+)`', row)[:4], models)
+            self.assertIn('Use `claude-fable-5-2` only when explicitly requested', text)
+
     def test_panel(self):
         self.check_skills('setup ask debate vote judge')
         routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
