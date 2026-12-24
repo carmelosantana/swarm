@@ -46,7 +46,7 @@ Swarm separates **model strength** from **team size** so everyday questions stay
 
 | Provider | Eco (low) | Auto · small / unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) |
 |---|---|---|---|---|
-| **Codex** | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` | `gpt-6.3-astra` |
+| **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` |
 | **Claude** | `claude-sonnet-5-6` | `claude-opus-5-5` | `claude-opus-5-6` | `claude-opus-5-6` |
 | **Antigravity** | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` |
 | **Muse** | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` |
