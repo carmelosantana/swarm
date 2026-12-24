@@ -8,9 +8,6 @@ description: Coordinates implementation of one production plan. Use when asked t
 Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
-Exclude advisors from writing, acceptance checks and review, including
-when balancing spare capacity. Report any uncovered work.
-
 Turn one production plan into one integrated change. If the user supplied
 only a goal, derive a small plan first. Resolve any ambiguity that changes
 the intended behavior before assigning writers.

@@ -23,13 +23,13 @@ class Plugin(unittest.TestCase):
     def test_panel(self):
         self.check_skills('setup ask debate vote judge')
         routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
-        self.assertIn('`claude-opus-5-5`', routing)
+        self.assertIn('`claude-opus-5-6`', routing)
         for model in (
             'gpt-6-luna',
             'gpt-6.1-terra',
             'gpt-6.3-astra',
-            'claude-sonnet-5-5',
-            'claude-opus-5-5',
+            'claude-sonnet-5-6',
+            'claude-opus-5-6',
             'claude-fable-5-2',
             'gemini-4-hydrogen',
             'gemini-helium',
@@ -37,8 +37,6 @@ class Plugin(unittest.TestCase):
             'muse-spark-1.3',
             'muse-ember-1.1',
             'muse-wonder-1.0',
-            'glm-5.3-flash',
-            'glm-5.4',
         ):
             self.assertIn(f'`{model}`', routing)
         self.assertIn('delegate_task', routing)
@@ -72,7 +70,7 @@ class Plugin(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text().lower()
         guide = (ROOT / 'GUIDE.md').read_text().lower()
         for doc in (readme, guide):
-            for term in ('eco', 'auto', 'pro', 'max', 'pace', 'muse', 'ollama cloud', 'antigravity'):
+            for term in ('eco', 'auto', 'pro', 'max', 'pace', 'muse', 'grok build', 'antigravity'):
                 self.assertIn(term, doc)
         for phrase in ('use the big models', 'frontier models', 'latest models'):
             self.assertIn(phrase, readme)
@@ -119,19 +117,14 @@ class Plugin(unittest.TestCase):
         for asset in re.findall(r'(?:src|srcset)="(?!https:)([^"]+)"', readme):
             self.assertTrue((ROOT / asset).is_file(), f'Missing README asset: {asset}')
 
-    def test_local_advisor(self):
+    def test_eligible_routes(self):
         dispatch = (ROOT / 'skills/setup/references/dispatch.md').read_text()
-        self.assertIn('local advisor', self.skill('setup'))
-        self.assertIn('role', self.skill('status'))
-        self.assertIn('off by default', dispatch)
-        self.assertIn('one local call at a time', dispatch)
-        self.assertIn('no tools', dispatch)
+        for text in (dispatch, (ROOT / 'README.md').read_text()):
+            row = next(line for line in text.splitlines() if line.startswith('| ') and 'Grok Build' in line)
+            cells = [cell.strip() for cell in row.strip('|').split('|')]
+            self.assertEqual(cells[1:5], ['Composer 2.5'] * 2 + ['Grok 4.7'] * 2)
+        self.assertIn('Exclude Ollama', dispatch)
+        self.assertIn('eligible', self.skill('zerg'))
         self.assertIn('original electorate', self.skill('vote'))
-        self.assertIn('advisor', self.skill('vote'))
-        self.assertIn('advisor', self.skill('debate'))
-        self.assertIn('advisor', self.skill('ask'))
-
-    def test_advisors_cannot_fill_delivery_slots(self):
-        for mode in ('build', 'prototype', 'zerg'):
-            with self.subTest(mode=mode):
-                self.assertIn('exclude advisors', self.skill(mode).lower())
+        for path in (ROOT / 'skills').rglob('*.md'):
+            self.assertNotRegex(path.read_text().lower(), r'\badvisors?\b|qwen|glm-5|\| ollama')

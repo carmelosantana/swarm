@@ -8,7 +8,7 @@ description: Builds one prototype per vendor for comparison. Use when asked to p
 Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
-Exclude advisors. Default to one prototype per vendor on the selected team.
+Default to one prototype per vendor on the selected team.
 Use the configured seat once even across multiple accounts. Honor explicit
 roster overrides. Report unavailable vendors without substituting models.
 

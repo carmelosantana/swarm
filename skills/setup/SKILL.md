@@ -19,9 +19,7 @@ setup and treat unconfirmed tiers as small.
 Show the current strength mode (`eco`, `auto`, `pro`, `max`) and team size
 (`solo`, `small`, `balanced`, `large`, `full` or an explicit count) and let the
 user change either independently. Show pace status, reserved routes (below 20%
-remaining or 20+ points over pace), and local advisor availability separately
-from the cloud roster. For example, `/swarm:setup Enable Ollama qwen3.8:latest
-as a local advisor` adds a voter for this conversation. Disable it on request.
+remaining or 20+ points over pace), and excluded routes.
 Use the provider default if effort is unsupported.
 
 Return a reusable summary with the mode, team size, roster, roles, effort,

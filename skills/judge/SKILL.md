@@ -12,8 +12,7 @@ Pin the artifacts, inputs, acceptance checks and any weights before judging.
 Mask author and model names where possible. Give each judge all candidates
 and the same rubric. Disclose conflicts if an author has to judge their work.
 
-For a requested advisor, supply short anonymous evidence summaries to
-everyone. Disclose what the summaries omit. Ask for individual criterion
+Ask for individual criterion
 ratings and brief reasons. The coordinator computes all weighted totals.
 
 Require evidence per criterion, including a failure case or untested limit.

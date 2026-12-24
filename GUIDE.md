@@ -40,7 +40,7 @@ pace without spending calls. Change strength (`eco`, `auto`, `pro`, `max`) and
 team size (`solo`, `small`, `balanced`, `large`, `full` or a count)
 independently — see [README.md](README.md#modes-team-size--pacing) and
 [`dispatch.md`](skills/setup/references/dispatch.md) for the full provider
-matrix (Codex, Claude, Antigravity, Muse, Ollama Cloud) and pace-aware rules.
+matrix (Codex, Claude, Antigravity, Muse, Grok Build) and pace-aware rules.
 
 ```text
 /swarm:setup Set team size to balanced and mode to auto
@@ -50,25 +50,13 @@ matrix (Codex, Claude, Antigravity, Muse, Ollama Cloud) and pace-aware rules.
 /swarm:zerg eco Review these naming conventions
 ```
 
-### Optional local advisor
+### Connect Grok Build
 
-Keep Ollama Cloud separate from Ollama Local. Enable a local model by name for
-this conversation. It gets one equal vote in future ballots. Ask for it
-explicitly on a question, judgment or debate.
-
-```text
-/swarm:setup Enable Ollama qwen3.8:latest as a local advisor
-/swarm:vote Rank Drafts, Shelf and Pocket for clarity
-/swarm:judge Include the advisor. Rate these three names on clarity and tone, 0–2 each. Count clarity twice.
-/swarm:debate Include the advisor. Should drafts expire after a week?
-/swarm:setup Disable the local advisor
-```
-
-Swarm requests short, tool-free replies and schedules one local call at
-a time. The coordinator checks ratings and computes totals. A four-model
-debate costs eight calls. Advisors stay out of builds and prototypes,
-including Zerg. These are instructions to the host. Use host permissions
-to enforce isolation.
+Sign in to Grok Build in T3 on each host. Outside T3 use `grok login` and
+check `grok models`. Choose Composer 2.5 for Eco and small or unknown Auto
+plans. Larger Auto plans and Pro/Max use Grok 4.7 within plan limits.
+Leave Fast off. A missing model leaves a gap in the roster. Swarm excludes
+Ollama even when expanding to all accounts.
 
 ## Choose a task
 

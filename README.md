@@ -23,7 +23,7 @@ Nine composable `/swarm:*` commands organized into three phases — **Decide**, 
 | **Decide** | [`/swarm:setup`](skills/setup/SKILL.md) | Inspect host routes, strength modes, team size, and subscription pace before spending | Read-only · `0` calls |
 | **Decide** | [`/swarm:ask`](skills/ask/SKILL.md) | Collect independent answers, tradeoffs, and visible dissent | Fresh contexts · configured team |
 | **Decide** | [`/swarm:debate`](skills/debate/SKILL.md) | Two rounds: independent openings + anonymous counter-arguments | 2 rounds · `6` calls (balanced) |
-| **Prove** | [`/swarm:vote`](skills/vote/SKILL.md) | Blind ranked ballot with masked options; strict majority wins | Masked options · team + advisor |
+| **Prove** | [`/swarm:vote`](skills/vote/SKILL.md) | Blind ranked ballot with masked options; strict majority wins | Masked options · selected team |
 | **Prove** | [`/swarm:prototype`](skills/prototype/SKILL.md) | Compare one runnable prototype per vendor against shared fixtures | Isolated checkouts |
 | **Prove** | [`/swarm:judge`](skills/judge/SKILL.md) | Score work against a weighted rubric with deterministic tallying | Masked authors |
 | **Ship** | [`/swarm:build`](skills/build/SKILL.md) | Split one production plan across parallel worktrees + shared cross-review | One writer per checkout |
@@ -47,16 +47,17 @@ Swarm separates **model strength** from **team size** so everyday questions stay
 | Provider | Eco (low) | Auto · small / unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) |
 |---|---|---|---|---|
 | **Codex** | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.3-astra` | `gpt-6.3-astra` |
-| **Claude** | `claude-sonnet-5-5` | `claude-opus-5-5` | `claude-opus-5-5` | `claude-fable-5-2` |
+| **Claude** | `claude-sonnet-5-6` | `claude-opus-5-6` | `claude-opus-5-6` | `claude-fable-5-2` |
 | **Antigravity** | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` |
 | **Muse** | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` |
-| **Ollama Cloud** | `glm-5.3-flash` | `glm-5.3-flash` | `glm-5.4` | `glm-5.4` |
+| **Grok Build** | Composer 2.5 | Composer 2.5 | Grok 4.7 | Grok 4.7 |
 
-- **Claude Auto** always uses `Opus 5.5` (`claude-opus-5-5`) at medium effort on any tier. Optional trial seats (**Grok Build** and **OpenCode**) join only when connected and requested.
+- **Grok Build** uses first-party models with Fast off. Resolve IDs and effort
+  from the signed-in catalog. Exclude Ollama on every route, even for Zerg.
+  OpenCode remains an opt-in trial.
 - **Pace-aware selection:** Among qualified providers, Swarm prefers subscriptions furthest **under pace** (elapsed window % minus consumed %) using the most constrained window, reserves routes below **20% remaining** or **20+ points over pace** for explicit requests, and skips exhausted routes.
 - **Targeted escalation (`auto`):** Allows one extra call per run for a concrete blocker (conflicting evidence, unresolved disagreement, or a failing acceptance test) without rerunning the whole swarm or adding a vote.
 - **Direct `pro` / `max` & no silent fallbacks:** Flagship requests skip economical models and preliminary calls. Missing seats, unavailable routes, and failed workers are reported honestly — never silently downgraded or swapped.
-- **Optional local advisor:** Keep Ollama Cloud separate from Ollama Local. Enable a local model (such as `qwen3.8:latest`) explicitly for one equal ballot vote via short, sequential, tool-free calls; advisors stay out of builds and prototypes, including Zerg.
 - **Human owns release:** Swarm instructs agents to isolate work, test, review, and integrate, then stops before publishing or deploying. Use host permissions to enforce isolation.
 
 ## Quick install
@@ -94,7 +95,7 @@ Open a new session and try a run (in Codex, pick the matching skill under Swarm)
 /swarm:zerg eco Review these naming conventions
 ```
 
-See [GUIDE.md](GUIDE.md) for subscription pacing, custom rosters, local advisors, and offline checks (`python3 -B -m unittest discover -s tests`).
+See [GUIDE.md](GUIDE.md) for subscription pacing, custom rosters, and offline checks (`python3 -B -m unittest discover -s tests`).
 
 ## Start
 

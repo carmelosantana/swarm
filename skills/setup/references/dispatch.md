@@ -23,7 +23,11 @@ while hard problems reach frontier models immediately.
 | `large` | 5 | Broad comparison |
 | `full` | All eligible | Full roster (`/swarm:zerg`) |
 
-An explicit count, roster, model, effort or account always takes precedence.
+Exclude Ollama Cloud and Local from every task, including explicit requests,
+custom endpoints, escalations and Zerg. Check the backing service even when
+a route advertises a Claude model or shares its driver. Skip unverifiable
+routes. Apply explicit choices only within eligible routes.
+
 When `pro` or `max` is requested, skip economical models and preliminary
 classification calls. Never silently downgrade model strength or substitute an
 unavailable route; report the gap instead.
@@ -37,16 +41,19 @@ default.
 | Provider | Eco (low) | Auto · small or unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) | T3 option |
 |---|---|---|---|---|---|
 | Codex | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.3-astra` | `gpt-6.3-astra` | `reasoningEffort` |
-| Claude | `claude-sonnet-5-5` | `claude-opus-5-5` | `claude-opus-5-5` | `claude-fable-5-2` | `effort` |
+| Claude | `claude-sonnet-5-6` | `claude-opus-5-6` | `claude-opus-5-6` | `claude-fable-5-2` | `effort` |
 | Antigravity | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` | `thought_level` |
 | Muse | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` | `reasoningEffort` |
-| Ollama Cloud | `glm-5.3-flash` | `glm-5.3-flash` | `glm-5.4` | `glm-5.4` | provider default |
+| Grok Build | Composer 2.5 | Composer 2.5 | Grok 4.7 | Grok 4.7 | catalog option |
 
-- **Claude Auto** uses `claude-opus-5-5` at medium effort on any tier.
-- **Optional trial seats** (only when connected and requested): Grok Build uses
-  Composer 2.5 for routine work and Grok 4.7 for `pro`/`max` when supported;
-  OpenCode uses DeepSeek V4.1 Flash for routine work and `glm-5.4` for `pro`/`max`
-  within plan allowance.
+- **Grok Build** uses T3's `cursor` driver. Resolve the named first-party
+  models to exact IDs after sign-in. Keep Fast off and avoid Router and
+  third-party models. Use Composer at provider default and Grok 4.7 at
+  medium for larger Auto plans, high for Pro and the plan maximum for Max.
+  Report effort caps. Skip a seat if the requested effort is unavailable.
+  Count shared Grok and Cursor usage once across hosts.
+- **OpenCode** remains an explicit trial only. Verify the upstream vendor
+  and included allowance before admitting a route.
 - **One seat per vendor:** Use one authorized account per vendor unless the
   user explicitly expands the roster. Do not count the same model on two
   backends or two accounts on the same vendor as independent votes.
@@ -77,29 +84,6 @@ across all known windows (session, 5-hour, weekly, monthly).
   jump directly to a suitable flagship with the unresolved question and prior
   findings. Count it in the budget, add no extra vote, and skip automatic
   escalation for authentication, quota or availability failures.
-
-## Local advisors
-
-Local advice is off by default. Keep Ollama Cloud separate from Ollama Local.
-Treat local models as advisors unless the user explicitly assigns a different
-role for this task. Discovery, “all” and extra accounts never enable or promote
-an advisor. Enable one by exact model in setup or in the request. Respect a
-narrower roster or opt-out. Skip ambiguous or unavailable routes and say why.
-
-| Task | When to include an advisor |
-|---|---|
-| Vote | Automatically when enabled, with one equal ballot. |
-| Ask, judge, debate | Only when requested for that task. |
-| Build, prototype | Never as an advisor, including through Zerg or stacked commands. |
-| Setup, status | Report the role without dispatching. |
-
-Give the advisor one short, self-contained question per round. Use the same
-facts, labels and criteria as the team. Request a brief answer with **no tools**,
-file access, edits or delegation. Use a tool-free route when available.
-If the task requires inspecting a checkout or running tests, leave the
-advisor out and report the gap. Keep one local call at a time across the run.
-Count each call against the budget, including both debate rounds.
-Do not let advice stand in for verification or approval.
 
 ## Choose the route
 

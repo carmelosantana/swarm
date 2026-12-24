@@ -9,16 +9,10 @@ Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
 Resolve the host catalog, strength mode (`eco`, `auto`, `pro`, `max`), and user
-limits first. Choose one authorized model per vendor across all available
-general-purpose providers. Use the dispatch matrix for the active strength mode
-(honoring explicit models or direct flagship requests) and the provider default
-with supported effort for additional vendors. Skip exhausted or ambiguous routes
-and report them. Expand accounts only for an explicit all-accounts request.
-Never count multiple accounts as different vendors.
-
-Apply the destination skill's role rules before allocating seats. Exclude advisors
-from builds and prototypes even with all accounts. For questions, include
-an advisor only on explicit request. Report exclusions separately from failures.
+limits first. Choose one authorized model per vendor from the eligible
+dispatch matrix. Apply exclusions before expanding the roster, including for
+all-accounts requests. Report unavailable or reserved seats separately from
+failures. Never count multiple accounts as different vendors.
 
 | Request | Work |
 |---|---|

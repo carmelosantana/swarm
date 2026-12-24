@@ -8,7 +8,7 @@ description: Runs two rounds of independent arguments and rebuttals. Use when as
 Read [dispatch](../setup/references/dispatch.md) first. In flat installs use
 `../swarm-setup/references/dispatch.md`.
 
-When an advisor is requested, keep both rounds short. Share the same
+Share the same
 concise, anonymous opening summaries with everyone in round two.
 Distinguish a prompted correction from an independent finding.
 
