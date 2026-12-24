@@ -40,7 +40,7 @@ default.
 
 | Provider | Eco (low) | Auto · small or unknown (medium) | Auto · larger sub (medium) | Pro / Max (high / max) | T3 option |
 |---|---|---|---|---|---|
-| Codex | `gpt-6-luna` | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` | `reasoningEffort` |
+| Codex | `gpt-6.1-terra` | `gpt-6.2-sol` | `gpt-6.3-astra` | `gpt-6.3-astra` | `reasoningEffort` |
 | Claude | `claude-sonnet-5-6` | `claude-opus-5-5` | `claude-opus-5-6` | `claude-opus-5-6` | `effort` |
 | Antigravity | `gemini-4-hydrogen` | `gemini-helium` | `gemini-4-neon` | `gemini-4-neon` | `thought_level` |
 | Muse | `muse-spark-1.3` | `muse-ember-1.1` | `muse-wonder-1.0` | `muse-wonder-1.0` | `reasoningEffort` |

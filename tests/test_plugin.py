@@ -23,7 +23,7 @@ class Plugin(unittest.TestCase):
     def test_strength_defaults(self):
         expected = {
             'Claude': ['claude-sonnet-5-6', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-opus-5-6'],
-            'Codex': ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra'],
+            'Codex': ['gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.3-astra'],
         }
         for path in ('skills/setup/references/dispatch.md', 'README.md'):
             text = (ROOT / path).read_text()
@@ -39,7 +39,7 @@ class Plugin(unittest.TestCase):
         routing = (ROOT / 'skills/setup/references/dispatch.md').read_text()
         self.assertIn('`claude-opus-5-6`', routing)
         for model in (
-            'gpt-6-luna',
+            'gpt-6.2-sol',
             'gpt-6.1-terra',
             'gpt-6.3-astra',
             'claude-sonnet-5-6',
