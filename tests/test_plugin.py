@@ -142,3 +142,11 @@ class Plugin(unittest.TestCase):
         self.assertIn('original electorate', self.skill('vote'))
         for path in (ROOT / 'skills').rglob('*.md'):
             self.assertNotRegex(path.read_text().lower(), r'\badvisors?\b|qwen|glm-5|\| ollama')
+
+    def test_prototype_automatically_judges(self):
+        prototype = self.skill('prototype')
+        self.assertIn('/swarm:judge', prototype)
+        self.assertIn('../judge/SKILL.md', prototype)
+        self.assertIn('../swarm-judge/SKILL.md', prototype)
+        self.assertIn('score.py --prototype', self.skill('judge'))
+        self.assertNotIn('Recommend a winner', prototype)

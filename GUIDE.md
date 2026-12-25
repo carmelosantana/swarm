@@ -66,7 +66,7 @@ Ollama even when expanding to all accounts.
 | [ask](skills/ask/SKILL.md) | Suggest a name for a local draft manager. |
 | [debate](skills/debate/SKILL.md) | Challenge the case for automatic sync. |
 | [vote](skills/vote/SKILL.md) | Vote on these three names in a blind ballot. |
-| [prototype](skills/prototype/SKILL.md) | Build one draft picker per vendor and compare them on the same sample data. |
+| [prototype](skills/prototype/SKILL.md) | Build one draft picker per vendor and automatically judge the others on shared data. Each vendor gets a fresh judging call. The console tallies peer scores and preserves ties. |
 | [judge](skills/judge/SKILL.md) | Compare the pickers on keyboard access and recovery. |
 | [build](skills/build/SKILL.md) | Implement the chosen picker and its tests in one change. |
 | [zerg](skills/zerg/SKILL.md) | Zerg this build across all available vendors. |

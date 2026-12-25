@@ -24,7 +24,7 @@ Nine composable `/swarm:*` commands organized into three phases — **Decide**, 
 | **Decide** | [`/swarm:ask`](skills/ask/SKILL.md) | Collect independent answers, tradeoffs, and visible dissent | Fresh contexts · configured team |
 | **Decide** | [`/swarm:debate`](skills/debate/SKILL.md) | Two rounds: independent openings + anonymous counter-arguments | 2 rounds · `6` calls (balanced) |
 | **Prove** | [`/swarm:vote`](skills/vote/SKILL.md) | Blind ranked ballot with masked options; strict majority wins | Masked options · selected team |
-| **Prove** | [`/swarm:prototype`](skills/prototype/SKILL.md) | Compare one runnable prototype per vendor against shared fixtures | Isolated checkouts |
+| **Prove** | [`/swarm:prototype`](skills/prototype/SKILL.md) | Build one variant per vendor and automatically run `/swarm:judge` with no self-scores | Isolated checkouts |
 | **Prove** | [`/swarm:judge`](skills/judge/SKILL.md) | Score work against a weighted rubric with deterministic tallying | Masked authors |
 | **Ship** | [`/swarm:build`](skills/build/SKILL.md) | Split one production plan across parallel worktrees + shared cross-review | One writer per checkout |
 | **Ship** | [`/swarm:zerg`](skills/zerg/SKILL.md) | Expand any build, prototype, or ask across every authorized vendor | 1 seat per vendor |

@@ -1,4 +1,4 @@
-"""Compute one judge's weighted totals from a coordinator-supplied JSON record."""
+"""Compute weighted totals for a single judge or a prototype panel from a coordinator-supplied JSON record."""
 
 import json
 import sys
@@ -43,8 +43,33 @@ def score(record):
     return totals
 
 
+def prototype(record):
+    if not isinstance(record, dict):
+        raise ValueError('expected a JSON object')
+    authors = record.get('authors')
+    ballots = record.get('ballots')
+    if (not isinstance(authors, dict) or len(authors) < 2
+            or not all(isinstance(v, str) and v.strip() for v in authors.values())
+            or len(set(authors.values())) != len(authors)):
+        raise ValueError('expected one prototype per vendor and at least two vendors')
+    if not isinstance(ballots, dict) or set(ballots) != set(authors.values()):
+        raise ValueError('expected one ballot from every vendor')
+
+    totals = dict.fromkeys(authors, 0)
+    for vendor, ratings in ballots.items():
+        peers = [label for label, author in authors.items() if author != vendor]
+        points = score(dict(record, candidates=peers, ratings=ratings))
+        for label, value in points.items():
+            totals[label] += value
+    best = max(totals.values())
+    return {'totals': totals, 'leaders': [k for k in totals if totals[k] == best]}
+
+
 if __name__ == '__main__':
     try:
-        print(json.dumps(score(json.load(sys.stdin, object_pairs_hook=unique_keys))))
+        if sys.argv[1:] not in ([], ['--prototype']):
+            sys.exit('usage: score.py [--prototype]')
+        tally = prototype if sys.argv[1:] else score
+        print(json.dumps(tally(json.load(sys.stdin, object_pairs_hook=unique_keys))))
     except ValueError as error:
         sys.exit(f'Invalid ballot: {error}')

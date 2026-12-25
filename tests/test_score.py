@@ -42,3 +42,28 @@ class Scoring(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertIn('candidate', result.stderr)
                 self.assertEqual(result.stdout, '')
+
+    def panel(self, ballots):
+        return subprocess.run(
+            [sys.executable, str(JUDGE / 'scripts/score.py'), '--prototype'],
+            input=json.dumps(dict(weights=[2, 1], maximum=2, ballots=ballots,
+                                  authors={'A': 'Claude', 'B': 'Codex', 'C': 'Muse'})),
+            text=True, capture_output=True,
+        )
+
+    def test_prototype_peer_tally(self):
+        ballots = {'Claude': {'B': [2, 1], 'C': [1, 2]},
+                   'Codex': {'A': [1, 0], 'C': [2, 0]},
+                   'Muse': {'A': [2, 2], 'B': [2, 2]}}
+        result = self.panel(ballots)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout),
+                         {'totals': {'A': 8, 'B': 11, 'C': 8}, 'leaders': ['B']})
+        ballots['Claude']['B'] = [1, 0]
+        self.assertEqual(json.loads(self.panel(ballots).stdout)['leaders'], ['A', 'B', 'C'])
+        for invalid in (dict(ballots, Claude=dict(ballots['Claude'], A=[2, 2])),
+                        dict(ballots, Claude={'B': [2, 1]}),
+                        {'Claude': ballots['Claude'], 'Muse': ballots['Muse']}):
+            result = self.panel(invalid)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, '')
